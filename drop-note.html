@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Drop a Note - Letter Community</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,600;1,400&family=Playfair+Display:wght@400;700&family=Dancing+Script:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1 class="logo">Letter Community</h1>
+            <nav class="nav">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="inbox.html" class="nav-link">Inbox</a>
+            </nav>
+        </header>
+
+        <main class="main">
+            <section class="page-header">
+                <h2 class="page-title">Drop a Note</h2>
+                <p class="page-description">Leave a gentle whisper for someone special</p>
+            </section>
+
+            <div class="note-container">
+                <form class="note-form" id="noteForm">
+                    <div class="form-group">
+                        <label for="noteContent" class="form-label">Your Note</label>
+                        <textarea id="noteContent" class="form-textarea note-textarea" placeholder="A gentle thought, a kind word, a moment of connection..." maxlength="100" required></textarea>
+                        <div class="character-count">
+                            <span id="charCount">0</span>/100 characters
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="noteExpiration" class="form-label">Expires In</label>
+                            <select id="noteExpiration" class="form-select">
+                                <option value="24">24 hours</option>
+                                <option value="48">48 hours</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="recipientId" class="form-label">Recipient ID (Optional)</label>
+                        <input type="text" id="recipientId" class="form-input" placeholder="Leave empty for public note...">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="notePassword" class="form-label">Password (Optional)</label>
+                        <input type="password" id="notePassword" class="form-input" placeholder="Protect your note with a password...">
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary">Drop Note</button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Success Modal -->
+            <div class="modal" id="noteSuccessModal">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h3>Note Dropped Successfully! 🌸</h3>
+                    </div>
+                    <div class="modal-body">
+                        <p>Your gentle note has been sent into the world. It will find its way to the right heart.</p>
+                        <div class="note-details">
+                            <p><strong>Note ID:</strong> <span id="generatedNoteId"></span></p>
+                            <p><strong>Expires:</strong> <span id="noteExpirationTime"></span></p>
+                        </div>
+                        <button class="btn btn-primary" onclick="closeNoteSuccess()">Beautiful</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

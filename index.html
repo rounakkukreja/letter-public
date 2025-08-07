@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <button id="theme-toggle">🌙 Toggle Theme</button>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Letter Community - A Digital Haven for Heartfelt Letters</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,600;1,400&family=Playfair+Display:wght@400;700&family=Dancing+Script:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1 class="logo">Letter Community</h1>
+            <nav class="nav">
+                <a href="index.html" class="nav-link active">Home</a>
+                <a href="inbox.html" class="nav-link">Inbox</a>
+            </nav>
+        </header>
+
+        <main class="main">
+            <section class="hero">
+                <h2 class="hero-title">A Digital Haven for Heartfelt Letters</h2>
+                <p class="hero-description">
+                    Welcome to a space where words carry weight, where thoughts become treasures, 
+                    and where the art of letter writing lives on. Share your heart through beautifully 
+                    crafted letters, or leave gentle notes that whisper to someone's soul.
+                </p>
+            </section>
+
+            <section class="features">
+                <div class="feature-grid">
+                    <div class="feature-card" onclick="navigateTo('write-letter.html')">
+                        <div class="feature-icon">✍️</div>
+                        <h3 class="feature-title">Write a Letter</h3>
+                        <p class="feature-description">Craft a heartfelt letter with beautiful themes and share it with the world or keep it private.</p>
+                    </div>
+
+                    <div class="feature-card" onclick="navigateTo('read-letter.html')">
+                        <div class="feature-icon">📖</div>
+                        <h3 class="feature-title">Read a Letter</h3>
+                        <p class="feature-description">Discover and read letters shared by our community, each styled with care and intention.</p>
+                    </div>
+
+                    <div class="feature-card" onclick="navigateTo('drop-note.html')">
+                        <div class="feature-icon">💌</div>
+                        <h3 class="feature-title">Drop a Note</h3>
+                        <p class="feature-description">Leave a short, ephemeral message for someone special - like a gentle whisper in the wind.</p>
+                    </div>
+
+                    <div class="feature-card" onclick="navigateTo('inbox.html')">
+                        <div class="feature-icon">📬</div>
+                        <h3 class="feature-title">Inbox</h3>
+                        <p class="feature-description">Check your personal collection of letters and notes sent just for you.</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <p>&copy; 2024 Letter Community. Where words find their home.</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

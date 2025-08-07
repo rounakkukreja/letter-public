@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Write a Letter - Letter Community</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,600;1,400&family=Playfair+Display:wght@400;700&family=Dancing+Script:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1 class="logo">Letter Community</h1>
+            <nav class="nav">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="inbox.html" class="nav-link">Inbox</a>
+            </nav>
+        </header>
+
+        <main class="main">
+            <section class="page-header">
+                <h2 class="page-title">Write a Letter</h2>
+                <p class="page-description">Pour your heart onto digital parchment</p>
+            </section>
+
+            <div class="write-container">
+                <form class="letter-form" id="letterForm">
+                    <div class="form-group">
+                        <label for="letterTitle" class="form-label">Letter Title</label>
+                        <input type="text" id="letterTitle" class="form-input" placeholder="Give your letter a beautiful title..." required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="letterBody" class="form-label">Your Letter</label>
+                        <textarea id="letterBody" class="form-textarea" placeholder="Dear friend,&#10;&#10;Let your words flow like a gentle stream..." required></textarea>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="letterStyle" class="form-label">Letter Style</label>
+                            <select id="letterStyle" class="form-select">
+                                <option value="modern">Modern</option>
+                                <option value="love-letter">Love Letter</option>
+                                <option value="old-school">Old School</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Visibility</label>
+                            <div class="toggle-group">
+                                <label class="toggle-option">
+                                    <input type="radio" name="visibility" value="public" checked>
+                                    <span>Public</span>
+                                </label>
+                                <label class="toggle-option">
+                                    <input type="radio" name="visibility" value="private">
+                                    <span>Private</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group password-group" id="passwordGroup" style="display: none;">
+                        <label for="letterPassword" class="form-label">Password Protection</label>
+                        <input type="password" id="letterPassword" class="form-input" placeholder="Enter a password for your private letter...">
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-secondary" onclick="previewLetter()">Preview Letter</button>
+                        <button type="submit" class="btn btn-primary">Submit Letter</button>
+                    </div>
+                </form>
+            </div>
+        </main>
+
+        <!-- Preview Modal -->
+        <div class="modal" id="previewModal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>Letter Preview</h3>
+                    <button class="modal-close" onclick="closePreview()">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <div id="letterPreview" class="letter-preview"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
