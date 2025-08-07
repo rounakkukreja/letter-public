@@ -1,7 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <button id="theme-toggle">🌙 Toggle Theme</button>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Letter Community - A Digital Haven for Heartfelt Letters</title>
@@ -15,6 +14,9 @@
             <nav class="nav">
                 <a href="index.html" class="nav-link active">Home</a>
                 <a href="inbox.html" class="nav-link">Inbox</a>
+                <div class="profile-icon" id="profileIcon" tabindex="0" title="Profile">
+                    <span>👤</span>
+                </div>
             </nav>
         </header>
 
@@ -62,6 +64,128 @@
         </footer>
     </div>
 
+    <!-- Profile Modal -->
+    <div class="modal" id="profileModal">
+        <div class="modal-content profile-modal-content">
+            <div class="modal-header">
+                <h3>Profile</h3>
+                <button class="modal-close" onclick="closeProfileModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="profile-tabs">
+                    <button class="profile-tab active" data-tab="settingsTab">Settings</button>
+                    <button class="profile-tab" data-tab="themeTab">Choose Theme</button>
+                    <button class="profile-tab" data-tab="aboutTab">About Us</button>
+                </div>
+                <div class="profile-tab-content" id="settingsTab">
+                    <h4>Settings</h4>
+                    <ul>
+                        <li>
+                            <label>
+                                <input type="checkbox" id="setting1">
+                                Enable notifications
+                            </label>
+                        </li>
+                        <li>
+                            <label>
+                                <input type="checkbox" id="setting2">
+                                Show tips on startup
+                            </label>
+                        </li>
+                        <li>
+                            <label>
+                                <input type="checkbox" id="setting3">
+                                Compact layout
+                            </label>
+                        </li>
+                    </ul>
+                </div>
+                <div class="profile-tab-content" id="themeTab" style="display:none;">
+                    <h4>Choose Theme</h4>
+                    <div class="theme-options">
+                        <button class="theme-option" data-theme="light">🌙 Light</button>
+                        <button class="theme-option" data-theme="dark">☀️ Dark</button>
+                        <button class="theme-option" data-theme="minimal">⬜ Minimal</button>
+                    </div>
+                </div>
+                <div class="profile-tab-content" id="aboutTab" style="display:none;">
+                    <h4>About Us</h4>
+                    <p>
+                        <a href="about.html" class="btn btn-secondary">Read About Us</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <script src="script.js"></script>
+    <script>
+    // Profile Modal Logic
+    const profileIcon = document.getElementById('profileIcon');
+    const profileModal = document.getElementById('profileModal');
+    const profileTabs = document.querySelectorAll('.profile-tab');
+    const profileTabContents = document.querySelectorAll('.profile-tab-content');
+
+    profileIcon.addEventListener('click', function() {
+        profileModal.style.display = 'block';
+    });
+    profileIcon.addEventListener('keydown', function(e) {
+        if (e.key === 'Enter' || e.key === ' ') profileModal.style.display = 'block';
+    });
+
+    function closeProfileModal() {
+        profileModal.style.display = 'none';
+    }
+
+    profileTabs.forEach(tab => {
+        tab.addEventListener('click', function() {
+            profileTabs.forEach(t => t.classList.remove('active'));
+            profileTabContents.forEach(c => c.style.display = 'none');
+            tab.classList.add('active');
+            document.getElementById(tab.dataset.tab).style.display = 'block';
+        });
+    });
+
+    // Theme selection logic
+    const themes = ['light', 'dark', 'minimal'];
+    const themeIcons = ['🌙', '☀️', '⬜'];
+    let currentThemeIndex = 0;
+
+    function applyTheme(theme) {
+        document.body.classList.remove('light-theme', 'dark-theme', 'minimal-theme');
+        if (theme === 'light') document.body.classList.add('light-theme');
+        else if (theme === 'dark') document.body.classList.add('dark-theme');
+        else if (theme === 'minimal') document.body.classList.add('minimal-theme');
+    }
+
+    document.querySelectorAll('.theme-option').forEach((btn, idx) => {
+        btn.addEventListener('click', function() {
+            applyTheme(themes[idx]);
+            localStorage.setItem('theme', themes[idx]);
+            currentThemeIndex = idx;
+        });
+    });
+
+    // On load, set theme from localStorage or default
+    (function() {
+        const savedTheme = localStorage.getItem('theme');
+        if (savedTheme && themes.includes(savedTheme)) {
+            currentThemeIndex = themes.indexOf(savedTheme);
+        }
+        applyTheme(themes[currentThemeIndex]);
+    })();
+
+    // Close modal on outside click
+    window.addEventListener('click', function(event) {
+        if (event.target === profileModal) {
+            closeProfileModal();
+        }
+    });
+
+    // Add this function to enable navigation from feature cards
+    function navigateTo(url) {
+        window.location.href = url;
+    }
+    </script>
 </body>
 </html>

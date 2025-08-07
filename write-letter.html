@@ -6,6 +6,8 @@
     <title>Write a Letter - Letter Community</title>
     <link rel="stylesheet" href="styles.css">
     <link href="https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,600;1,400&family=Playfair+Display:wght@400;700&family=Dancing+Script:wght@400;700&display=swap" rel="stylesheet">
+    <!-- Add Google Fonts for new styles -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Roboto:wght@400;700&family=Poppins:wght@400;700&family=Cinzel:wght@400;700&family=Sacramento&family=Great+Vibes&display=swap" rel="stylesheet">
 </head>
 <body>
     <div class="container">
@@ -26,25 +28,31 @@
             <div class="write-container">
                 <form class="letter-form" id="letterForm">
                     <div class="form-group">
+                        <label for="recipientName" class="form-label">Recipient Name</label>
+                        <input type="text" id="recipientName" class="form-input" placeholder="Who is this letter for?" required>
+                    </div>
+                    <div class="form-group" id="subjectGroup">
+                        <label for="letterSubject" class="form-label">Subject</label>
+                        <input type="text" id="letterSubject" class="form-input" placeholder="Subject of your letter..." required>
+                    </div>
+                    <div class="form-group">
                         <label for="letterTitle" class="form-label">Letter Title</label>
                         <input type="text" id="letterTitle" class="form-input" placeholder="Give your letter a beautiful title..." required>
                     </div>
-
                     <div class="form-group">
                         <label for="letterBody" class="form-label">Your Letter</label>
                         <textarea id="letterBody" class="form-textarea" placeholder="Dear friend,&#10;&#10;Let your words flow like a gentle stream..." required></textarea>
                     </div>
-
                     <div class="form-row">
                         <div class="form-group">
                             <label for="letterStyle" class="form-label">Letter Style</label>
                             <select id="letterStyle" class="form-select">
-                                <option value="modern">Modern</option>
-                                <option value="love-letter">Love Letter</option>
-                                <option value="old-school">Old School</option>
+                                <option value="modern">Modern Letter</option>
+                                <option value="love">Love Letter</option>
+                                <option value="vintage">Vintage Letter</option>
+                                <option value="formal">Formal Letter</option>
                             </select>
                         </div>
-
                         <div class="form-group">
                             <label class="form-label">Visibility</label>
                             <div class="toggle-group">
@@ -59,34 +67,92 @@
                             </div>
                         </div>
                     </div>
-
                     <div class="form-group password-group" id="passwordGroup" style="display: none;">
                         <label for="letterPassword" class="form-label">Password Protection</label>
                         <input type="password" id="letterPassword" class="form-input" placeholder="Enter a password for your private letter...">
                     </div>
-
                     <div class="form-actions">
-                        <button type="button" class="btn btn-secondary" onclick="previewLetter()">Preview Letter</button>
-                        <button type="submit" class="btn btn-primary">Submit Letter</button>
+                        <button type="submit" class="btn btn-primary">Send</button>
+                        <button type="button" class="btn btn-secondary" id="previewBtn">Preview Letter</button>
                     </div>
                 </form>
             </div>
-        </main>
-
-        <!-- Preview Modal -->
-        <div class="modal" id="previewModal">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h3>Letter Preview</h3>
-                    <button class="modal-close" onclick="closePreview()">&times;</button>
-                </div>
-                <div class="modal-body">
-                    <div id="letterPreview" class="letter-preview"></div>
+            <!-- Letter Preview Modal -->
+            <div class="modal" id="letterPreviewModal">
+                <div class="modal-content letter-preview-modal-content">
+                    <div class="modal-header">
+                        <h3>Letter Preview</h3>
+                        <button class="modal-close" id="closePreviewBtn">&times;</button>
+                    </div>
+                    <div class="modal-body">
+                        <div id="letterPreviewPaper" class="letter-preview-paper"></div>
+                    </div>
                 </div>
             </div>
-        </div>
+        </main>
     </div>
 
     <script src="script.js"></script>
+    <script>
+    // Subject field show/hide logic based on style
+    const styleSelector = document.getElementById('letterStyle');
+    const subjectGroup = document.getElementById('subjectGroup');
+    function updateSubjectVisibility() {
+        const style = styleSelector.value;
+        if (style === 'vintage' || style === 'love') {
+            subjectGroup.style.display = 'none';
+            document.getElementById('letterSubject').required = false;
+        } else {
+            subjectGroup.style.display = '';
+            document.getElementById('letterSubject').required = true;
+        }
+    }
+    styleSelector.addEventListener('change', updateSubjectVisibility);
+    document.addEventListener('DOMContentLoaded', updateSubjectVisibility);
+
+    // Live preview theme update (optional, for bonus)
+    const letterBody = document.getElementById('letterBody');
+    const letterTitle = document.getElementById('letterTitle');
+    const recipientName = document.getElementById('recipientName');
+    const previewBtn = document.getElementById('previewBtn');
+    const previewPaper = document.getElementById('letterPreviewPaper');
+    const previewModal = document.getElementById('letterPreviewModal');
+    const closePreviewBtn = document.getElementById('closePreviewBtn');
+
+    previewBtn.addEventListener('click', function () {
+        const recipient = recipientName.value.trim();
+        const title = letterTitle.value.trim();
+        const body = letterBody.value.trim();
+        const style = styleSelector.value;
+        let subject = '';
+        if (style !== 'vintage' && style !== 'love') {
+            subject = document.getElementById('letterSubject').value.trim();
+            if (!subject) {
+                alert('Please fill in the subject.');
+                return;
+            }
+        }
+        if (!recipient || !title || !body) {
+            alert('Please fill in recipient, title, and letter body to preview.');
+            return;
+        }
+        // Build preview HTML
+        let html = `<div class="preview-to"><strong>To:</strong> ${recipient}</div>`;
+        if (style !== 'vintage' && style !== 'love') {
+            html += `<div class="preview-subject"><strong>Subject:</strong> ${subject}</div>`;
+        }
+        html += `<div class="letter-title">${title}</div>`;
+        html += `<div class="letter-body">${body.replace(/\n/g, "<br>")}</div>`;
+        previewPaper.className = 'letter-preview-paper letter-' + style;
+        previewPaper.innerHTML = html;
+        previewModal.style.display = 'block';
+    });
+    closePreviewBtn.addEventListener('click', function () {
+        previewModal.style.display = 'none';
+    });
+    previewModal.addEventListener('click', function (e) {
+        if (e.target === previewModal) previewModal.style.display = 'none';
+    });
+    </script>
 </body>
 </html>

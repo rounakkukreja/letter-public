@@ -59,6 +59,11 @@
                 </form>
             </div>
 
+            <!-- Demo notes/messages -->
+            <div class="notes-grid" id="demoNotesGrid">
+                <!-- Demo notes will be injected here -->
+            </div>
+
             <!-- Success Modal -->
             <div class="modal" id="noteSuccessModal">
                 <div class="modal-content">
@@ -79,5 +84,43 @@
     </div>
 
     <script src="script.js"></script>
+    <script>
+    document.addEventListener("DOMContentLoaded", function() {
+        // Demo notes/messages for community feel
+        const demoNotes = [
+            {
+                content: "You are enough, just as you are. 🌱",
+                from: "A Kind Stranger",
+                expiresIn: "12h"
+            },
+            {
+                content: "Take a deep breath. You got this! 💪",
+                from: "Supportive Soul",
+                expiresIn: "1d"
+            },
+            {
+                content: "The world is better with you in it. 💖",
+                from: "Anonymous",
+                expiresIn: "8h"
+            }
+        ];
+        const grid = document.getElementById("demoNotesGrid");
+        demoNotes.forEach((note, idx) => {
+            const noteCard = document.createElement("div");
+            noteCard.className = "note-card float-in";
+            noteCard.style.animationDelay = (idx * 0.1) + "s";
+            noteCard.innerHTML = `
+                <div class="note-content">
+                    <p class="note-text">${note.content}</p>
+                    <div class="note-meta">
+                        <p>From: ${note.from}</p>
+                        <p class="note-countdown">Expires in: ${note.expiresIn}</p>
+                    </div>
+                </div>
+            `;
+            grid.appendChild(noteCard);
+        });
+    });
+    </script>
 </body>
 </html>

@@ -21,6 +21,19 @@
   --font-script: "Dancing Script", cursive;
 }
 
+/* Dark theme overrides */
+body.dark-theme {
+  --primary-color: #e8c5a0;
+  --secondary-color: #8b4b6b;
+  --accent-color: #6b5b73;
+  --text-dark: #fdf8f3;
+  --text-light: #e8c5a0;
+  --background: #18141c;
+  --white: #23202a;
+  --shadow: rgba(232, 197, 160, 0.08);
+  --shadow-hover: rgba(232, 197, 160, 0.18);
+}
+
 body {
   font-family: var(--font-secondary);
   background-color: var(--background);
@@ -587,6 +600,87 @@ body {
   font-weight: 600;
 }
 
+/* Profile Icon */
+.profile-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.7rem;
+    margin-left: 1.5rem;
+    cursor: pointer;
+    border-radius: 50%;
+    background: var(--white);
+    width: 2.5rem;
+    height: 2.5rem;
+    box-shadow: 0 2px 8px var(--shadow);
+    transition: box-shadow 0.2s;
+    outline: none;
+}
+.profile-icon:focus, .profile-icon:hover {
+    box-shadow: 0 4px 16px var(--shadow-hover);
+    background: var(--accent-color);
+}
+
+/* Profile Modal */
+.profile-modal-content {
+    max-width: 400px;
+    padding: 0;
+}
+.profile-tabs {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+}
+.profile-tab {
+    flex: 1;
+    padding: 0.7rem 0.5rem;
+    background: var(--background);
+    border: none;
+    border-bottom: 2px solid transparent;
+    font-weight: 600;
+    cursor: pointer;
+    transition: border-color 0.2s, background 0.2s;
+}
+.profile-tab.active {
+    border-bottom: 2px solid var(--primary-color);
+    background: var(--accent-color);
+}
+.profile-tab-content {
+    display: block;
+}
+.theme-options {
+    display: flex;
+    gap: 1rem;
+    margin-top: 1rem;
+}
+.theme-option {
+    flex: 1;
+    padding: 0.7rem 0.5rem;
+    border: 1px solid var(--accent-color);
+    border-radius: 8px;
+    background: var(--background);
+    color: var(--primary-color);
+    font-weight: 600;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background 0.2s, border-color 0.2s;
+}
+.theme-option:hover {
+    background: var(--accent-color);
+    border-color: var(--primary-color);
+}
+.profile-tab-content ul {
+    list-style: none;
+    padding: 0;
+}
+.profile-tab-content li {
+    margin-bottom: 1rem;
+    font-size: 1rem;
+}
+.profile-tab-content label {
+    cursor: pointer;
+}
+
 /* Footer */
 .footer {
   background: var(--primary-color);
@@ -597,104 +691,357 @@ body {
 }
 
 /* Animations */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(40px);}
+  to { opacity: 1; transform: translateY(0);}
+}
 @keyframes fadeIn {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
+  from { opacity: 0;}
+  to { opacity: 1;}
+}
+@keyframes floatIn {
+  0% { opacity: 0; transform: translateY(20px);}
+  100% { opacity: 1; transform: translateY(0);}
+}
+.fade-in-up { animation: fadeInUp 0.7s cubic-bezier(.4,0,.2,1) both;}
+.fade-in { animation: fadeIn 0.7s cubic-bezier(.4,0,.2,1) both;}
+.float-in { animation: floatIn 0.7s cubic-bezier(.4,0,.2,1) both;}
+
+/* Button Animations */
+.btn, .theme-option {
+  transition: background 0.3s, color 0.3s, transform 0.15s;
+}
+.btn:active, .theme-option:active {
+  transform: scale(0.97);
+  box-shadow: 0 2px 8px var(--shadow-hover);
 }
 
-@keyframes slideIn {
-  from {
-    opacity: 0;
-    transform: translateY(-50px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+/* Card Animations */
+.feature-card, .envelope, .note-card, .sample-card {
+  transition: box-shadow 0.3s, transform 0.3s;
+}
+.feature-card:active, .envelope:active, .note-card:active, .sample-card:active {
+  transform: scale(0.98);
 }
 
-.fade-in {
-  animation: fadeIn 0.5s ease;
+/* Responsive Improvements */
+@media (max-width: 1024px) {
+  .main { max-width: 98vw; }
+  .feature-grid, .letters-grid, .notes-grid {
+    grid-template-columns: 1fr 1fr;
+  }
 }
-
-/* Responsive Design */
 @media (max-width: 768px) {
-  .header {
-    padding: 1rem;
-    flex-direction: column;
-    gap: 1rem;
-  }
-
-  .hero-title {
-    font-size: 2rem;
-  }
-
-  .feature-grid {
+  .main { padding: 1rem; }
+  .feature-grid, .letters-grid, .notes-grid {
     grid-template-columns: 1fr;
   }
-
-  .form-row {
-    grid-template-columns: 1fr;
-  }
-
-  .form-actions {
-    flex-direction: column;
-  }
-
-  .modal-content {
-    margin: 10% 1rem;
-    max-width: none;
-  }
-
-  .main {
-    padding: 1rem;
-  }
+  .header { flex-direction: column; gap: 1rem; }
 }
-
 @media (max-width: 480px) {
-  .hero {
-    padding: 2rem 1rem;
-  }
-
-  .hero-title {
-    font-size: 1.8rem;
-  }
-
-  .hero-description {
-    font-size: 1rem;
-  }
-
-  .feature-card {
-    padding: 1.5rem;
-  }
-
-  .letter-form,
-  .note-form,
-  .letter-access {
-    padding: 1.5rem;
-  }
-}
-/* Default (light) theme */
-body {
-  background-color: #fff;
-  color: #000;
+  .main { padding: 0.5rem; }
+  .feature-card, .envelope, .note-card { padding: 1rem; }
+  .logo { font-size: 1.3rem; }
+  .hero-title { font-size: 1.2rem; }
+  .modal-content { margin: 15% 0.5rem; }
 }
 
-/* Dark theme */
-body.dark-theme {
-  background-color: #121212;
-  color: #ffffff;
+/* Hamburger menu (optional, minimal) */
+@media (max-width: 600px) {
+  .nav { flex-direction: column; gap: 0.5rem; }
 }
 
-/* Optional: button styling */
+/* Inbox floating animation for new notes/letters */
+.envelope.float-in, .note-card.float-in {
+  animation: floatIn 0.7s cubic-bezier(.4,0,.2,1) both;
+}
+
+/* Minimal Theme */
+.minimal-theme {
+    background: #fff !important;
+    color: #8b4b6b !important;
+    font-family: system-ui, Arial, sans-serif !important;
+}
+.minimal-theme .container,
+.minimal-theme .header,
+.minimal-theme .main,
+.minimal-theme .footer,
+.minimal-theme .feature-card,
+.minimal-theme .letter-form,
+.minimal-theme .note-form,
+.minimal-theme .modal-content,
+.minimal-theme .envelope,
+.minimal-theme .note-card {
+    background: #fff !important;
+    box-shadow: none !important;
+    border: none !important;
+    color: #8b4b6b !important;
+}
+.minimal-theme .feature-card,
+.minimal-theme .envelope,
+.minimal-theme .note-card {
+    border: 1px solid #8b4b6b !important;
+}
+.minimal-theme .feature-icon,
+.minimal-theme .logo,
+.minimal-theme .hero-title,
+.minimal-theme .hero-description,
+.minimal-theme .feature-title,
+.minimal-theme .feature-description,
+.minimal-theme .footer,
+.minimal-theme .nav-link,
+.minimal-theme .page-title,
+.minimal-theme .page-description,
+.minimal-theme .section-title,
+.minimal-theme .letter-title,
+.minimal-theme .letter-body,
+.minimal-theme .envelope-title,
+.minimal-theme .envelope-meta,
+.minimal-theme .envelope-preview,
+.minimal-theme .note-text,
+.minimal-theme .note-meta,
+.minimal-theme .note-countdown,
+.minimal-theme .btn,
+.minimal-theme .profile-tab,
+.minimal-theme .profile-tab-content,
+.minimal-theme .theme-option {
+    color: #8b4b6b !important;
+    background: #fff !important;
+    text-shadow: none !important;
+}
+.minimal-theme .profile-tab.active,
+.minimal-theme .theme-option:hover {
+    background: #8b4b6b !important;
+    color: #fff !important;
+    border-color: #8b4b6b !important;
+}
+.minimal-theme .btn,
+.minimal-theme .theme-option {
+    border: 1px solid #8b4b6b !important;
+}
+.minimal-theme .btn-primary,
+.minimal-theme .btn-secondary {
+    background: #8b4b6b !important;
+    color: #fff !important;
+}
+.minimal-theme .modal {
+    background: rgba(139, 75, 107, 0.08) !important;
+}
+.minimal-theme input,
+.minimal-theme textarea,
+.minimal-theme select {
+    border: 1px solid #8b4b6b !important;
+    background: #fff !important;
+    color: #8b4b6b !important;
+}
+.minimal-theme .profile-icon {
+    background: #fff !important;
+    color: #8b4b6b !important;
+    box-shadow: none !important;
+    border: 1px solid #8b4b6b !important;
+}
+.minimal-theme .profile-icon:focus,
+.minimal-theme .profile-icon:hover {
+    background: #8b4b6b !important;
+    color: #fff !important;
+}
+.minimal-theme .nav-link.active {
+    font-weight: bold;
+    border-bottom: 2px solid #8b4b6b !important;
+}
+
+/* Hide old theme toggle button */
 #theme-toggle {
-  position: fixed;
-  top: 1rem;
-  right: 1rem;
-  padding: 0.5rem 1rem;
-  cursor: pointer;
+    display: none !important;
+}
+
+/* Letter Theme Styles */
+
+/* Vintage Letter */
+.letter-vintage {
+  background: url('https://www.transparenttextures.com/patterns/old-mathematics.png'), #f5ecd7;
+  border: 2px solid #bfa76f;
+  font-family: 'Garamond', 'Courier New', 'Cinzel', serif;
+  color: #4b3a1e;
+  box-shadow: 0 2px 12px rgba(191, 167, 111, 0.15);
+  position: relative;
+}
+.letter-vintage .letter-title {
+  font-family: 'Cinzel', 'Garamond', serif;
+  color: #7c5c2b;
+}
+.letter-vintage .letter-body {
+  color: #4b3a1e;
+  opacity: 0.92;
+}
+
+/* Love Letter */
+.letter-love {
+  background: linear-gradient(135deg, #fff0f6 0%, #ffe4ec 100%);
+  border: 2px solid #f9a8d4;
+  font-family: 'Dancing Script', 'Sacramento', 'Great Vibes', cursive;
+  color: #c02660;
+  position: relative;
+}
+.letter-love .letter-title {
+  font-family: 'Dancing Script', cursive;
+  color: #c02660;
+}
+.letter-love .letter-body {
+  color: #a21a4b;
+}
+.letter-love::after {
+  content: "❤";
+  position: absolute;
+  bottom: 10px;
+  right: 20px;
+  font-size: 2rem;
+  opacity: 0.15;
+}
+
+/* Formal Letter */
+.letter-formal {
+  background: #f8f9fa;
+  border: 1.5px solid #d1d5db;
+  font-family: 'Arial', 'Helvetica', 'Times New Roman', serif;
+  color: #22223b;
+}
+.letter-formal .letter-title {
+  font-family: 'Arial', 'Helvetica', serif;
+  color: #22223b;
+}
+.letter-formal .letter-body {
+  color: #22223b;
+}
+
+/* Modern Letter */
+.letter-modern {
+  background: linear-gradient(135deg, #fdf6e3 0%, #f5f5f5 100%);
+  border-left: 4px solid #8b4b6b;
+  font-family: 'Montserrat', 'Roboto', 'Poppins', sans-serif;
+  color: #6b5b73;
+  border-radius: 12px;
+}
+.letter-modern .letter-title {
+  font-family: 'Montserrat', 'Roboto', sans-serif;
+  color: #8b4b6b;
+}
+.letter-modern .letter-body {
+  color: #6b5b73;
+}
+
+/* Input/Textarea/Select Theme Adaptation */
+body,
+body.light-theme {
+  /* ...existing code... */
+}
+body.dark-theme input,
+body.dark-theme textarea,
+body.dark-theme select {
+  background: #23202a !important;
+  color: #fff !important;
+  border-color: #6b5b73 !important;
+  caret-color: #fff;
+}
+body.dark-theme input::placeholder,
+body.dark-theme textarea::placeholder {
+  color: #bdbdbd !important;
+  opacity: 1;
+}
+body input,
+body textarea,
+body select {
+  transition: background 0.3s, color 0.3s, border-color 0.3s;
+}
+
+/* Minimal Theme Inputs */
+.minimal-theme input,
+.minimal-theme textarea,
+.minimal-theme select {
+  background: #fff !important;
+  color: #8b4b6b !important;
+  border: 1px solid #8b4b6b !important;
+}
+
+/* Smooth Theme Transitions */
+body,
+.container,
+.header,
+.main,
+.footer,
+input,
+textarea,
+select {
+  transition: background 0.3s, color 0.3s, border-color 0.3s;
+}
+
+/* Letter Preview Modal: Theme Styles */
+.letter-preview-paper.letter-vintage {
+  background: url('https://www.transparenttextures.com/patterns/old-mathematics.png'), #f5ecd7;
+  border: 2px solid #bfa76f;
+  font-family: 'Garamond', 'Courier New', 'Cinzel', serif;
+  color: #4b3a1e;
+}
+.letter-preview-paper.letter-love {
+  background: linear-gradient(135deg, #fff0f6 0%, #ffe4ec 100%);
+  border: 2px solid #f9a8d4;
+  font-family: 'Dancing Script', 'Sacramento', 'Great Vibes', cursive;
+  color: #c02660;
+  position: relative;
+}
+.letter-preview-paper.letter-love::after {
+  content: "❤";
+  position: absolute;
+  bottom: 10px;
+  right: 20px;
+  font-size: 2rem;
+  opacity: 0.15;
+}
+.letter-preview-paper.letter-formal {
+  background: #f8f9fa;
+  border: 1.5px solid #d1d5db;
+  font-family: 'Arial', 'Helvetica', 'Times New Roman', serif;
+  color: #22223b;
+}
+.letter-preview-paper.letter-modern {
+  background: linear-gradient(135deg, #fdf6e3 0%, #f5f5f5 100%);
+  border-left: 4px solid #8b4b6b;
+  font-family: 'Montserrat', 'Roboto', 'Poppins', sans-serif;
+  color: #6b5b73;
+  border-radius: 12px;
+}
+/* Letter Preview Modal: Theme Styles */
+.letter-preview-paper.letter-vintage {
+  background: url('https://www.transparenttextures.com/patterns/old-mathematics.png'), #f5ecd7;
+  border: 2px solid #bfa76f;
+  font-family: 'Garamond', 'Courier New', 'Cinzel', serif;
+  color: #4b3a1e;
+}
+.letter-preview-paper.letter-love {
+  background: linear-gradient(135deg, #fff0f6 0%, #ffe4ec 100%);
+  border: 2px solid #f9a8d4;
+  font-family: 'Dancing Script', 'Sacramento', 'Great Vibes', cursive;
+  color: #c02660;
+  position: relative;
+}
+.letter-preview-paper.letter-love::after {
+  content: "❤";
+  position: absolute;
+  bottom: 10px;
+  right: 20px;
+  font-size: 2rem;
+  opacity: 0.15;
+}
+.letter-preview-paper.letter-formal {
+  background: #f8f9fa;
+  border: 1.5px solid #d1d5db;
+  font-family: 'Arial', 'Helvetica', 'Times New Roman', serif;
+  color: #22223b;
+}
+.letter-preview-paper.letter-modern {
+  background: linear-gradient(135deg, #fdf6e3 0%, #f5f5f5 100%);
+  border-left: 4px solid #8b4b6b;
+  font-family: 'Montserrat', 'Roboto', 'Poppins', sans-serif;
+  color: #6b5b73;
+  border-radius: 12px;
 }

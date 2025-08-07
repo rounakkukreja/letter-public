@@ -54,6 +54,14 @@
                                 <h4>Memories of Yesterday</h4>
                                 <p>Old School style • Public</p>
                             </div>
+                            <div class="sample-card" onclick="loadSampleLetter('inspire1')">
+                                <h4>Keep Going</h4>
+                                <p>Inspirational • Public</p>
+                            </div>
+                            <div class="sample-card" onclick="loadSampleLetter('inspire2')">
+                                <h4>To Someone Who Needs Hope</h4>
+                                <p>Inspirational • Public</p>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -67,5 +75,33 @@
     </div>
 
     <script src="script.js"></script>
+    <script>
+    // Remove extra sample letter push here, move to script.js
+    // Only keep this for fallback if needed:
+    /*
+    window.mockLetters = window.mockLetters || []
+    window.mockLetters.push(
+      {
+        id: "inspire1",
+        title: "Keep Going",
+        style: "modern",
+        body: "...",
+        author: "...",
+        isPrivate: false,
+      },
+      {
+        id: "inspire2",
+        title: "To Someone Who Needs Hope",
+        style: "vintage",
+        body: "...",
+        author: "...",
+        isPrivate: false,
+      }
+    );
+    */
+    // No need to redefine loadSampleLetter here, it's in script.js
+    </script>
+</body>
+</html>
 </body>
 </html>

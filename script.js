@@ -3,8 +3,8 @@ function navigateTo(page) {
   window.location.href = page
 }
 
-// Mock data for letters and notes
-const mockLetters = [
+// Make mockLetters global for sample letter loading
+window.mockLetters = [
   {
     id: "modern",
     title: "A Modern Hello",
@@ -29,6 +29,23 @@ const mockLetters = [
     author: "Time Traveler",
     isPrivate: false,
   },
+  // Add extra sample letters here
+  {
+    id: "inspire1",
+    title: "Keep Going",
+    style: "modern",
+    body: "Dear Dreamer,\n\nEvery step you take, no matter how small, brings you closer to your dreams. Remember, even the tallest trees started as tiny seeds. Keep going, keep growing.\n\nWith encouragement,\nA Fellow Traveler",
+    author: "A Fellow Traveler",
+    isPrivate: false,
+  },
+  {
+    id: "inspire2",
+    title: "To Someone Who Needs Hope",
+    style: "vintage",
+    body: "Dear Friend,\n\nIf today feels heavy, know that tomorrow brings new light. You are stronger than you think, and you are never alone. This letter is a gentle reminder that hope is always within reach.\n\nWith warmth,\nSomeone Who Cares",
+    author: "Someone Who Cares",
+    isPrivate: false,
+  }
 ]
 
 const mockInboxLetters = [
@@ -123,25 +140,6 @@ function initWriteLetter() {
   })
 }
 
-function previewLetter() {
-  const title = document.getElementById("letterTitle").value
-  const body = document.getElementById("letterBody").value
-  const style = document.getElementById("letterStyle").value
-
-  if (!title || !body) {
-    alert("Please fill in both title and body before previewing.")
-    return
-  }
-
-  const previewContent = createLetterHTML(title, body, style)
-  document.getElementById("letterPreview").innerHTML = previewContent
-  document.getElementById("previewModal").style.display = "block"
-}
-
-function closePreview() {
-  document.getElementById("previewModal").style.display = "none"
-}
-
 function submitLetter() {
   const title = document.getElementById("letterTitle").value
   const body = document.getElementById("letterBody").value
@@ -187,21 +185,16 @@ function accessLetter() {
   }
 }
 
-function loadSampleLetter(letterId) {
-  const letter = mockLetters.find((l) => l.id === letterId)
-  if (letter) {
-    displayLetter(letter)
-  }
-}
-
 function displayLetter(letter) {
   const letterContent = createLetterHTML(letter.title, letter.body, letter.style)
-  document.getElementById("letterContent").innerHTML = letterContent
+  const contentDiv = document.getElementById("letterContent")
+  contentDiv.innerHTML = letterContent
   document.getElementById("letterAccess").style.display = "none"
   document.getElementById("letterDisplay").style.display = "block"
-
-  // Add fade-in animation
-  document.getElementById("letterDisplay").classList.add("fade-in")
+  // Add fade-in-up animation
+  contentDiv.classList.remove("fade-in-up")
+  void contentDiv.offsetWidth // trigger reflow
+  contentDiv.classList.add("fade-in-up")
 }
 
 function backToAccess() {
@@ -212,8 +205,11 @@ function backToAccess() {
 }
 
 function createLetterHTML(title, body, style) {
-  const styleClass =
-    style === "love-letter" ? "letter-love-letter" : style === "old-school" ? "letter-old-school" : "letter-modern"
+  // Map style value to class
+  let styleClass = "letter-modern"
+  if (style === "love" || style === "love-letter") styleClass = "letter-love"
+  else if (style === "vintage") styleClass = "letter-vintage"
+  else if (style === "formal") styleClass = "letter-formal"
 
   return `
         <div class="letter-content ${styleClass}">
@@ -286,41 +282,39 @@ function initInbox() {
 
 function populateInboxLetters() {
   const lettersGrid = document.getElementById("lettersGrid")
-
-  mockInboxLetters.forEach((letter) => {
+  lettersGrid.innerHTML = ""
+  mockInboxLetters.forEach((letter, idx) => {
     const envelope = document.createElement("div")
-    envelope.className = "envelope"
+    envelope.className = "envelope float-in"
+    envelope.style.animationDelay = (idx * 0.1) + "s"
     envelope.onclick = () => openInboxLetter(letter)
-
     envelope.innerHTML = `
-            <div class="envelope-content">
-                <h4 class="envelope-title">${letter.title}</h4>
-                <p class="envelope-meta">From: ${letter.author} • ${letter.date}</p>
-                <p class="envelope-preview">${letter.body.substring(0, 100)}...</p>
-            </div>
-        `
-
+      <div class="envelope-content">
+        <h4 class="envelope-title">${letter.title}</h4>
+        <p class="envelope-meta">From: ${letter.author} • ${letter.date}</p>
+        <p class="envelope-preview">${letter.body.substring(0, 100)}...</p>
+      </div>
+    `
     lettersGrid.appendChild(envelope)
   })
 }
 
 function populateInboxNotes() {
   const notesGrid = document.getElementById("notesGrid")
-
-  mockNotes.forEach((note) => {
+  notesGrid.innerHTML = ""
+  mockNotes.forEach((note, idx) => {
     const noteCard = document.createElement("div")
-    noteCard.className = "note-card"
-
+    noteCard.className = "note-card float-in"
+    noteCard.style.animationDelay = (idx * 0.1) + "s"
     noteCard.innerHTML = `
-            <div class="note-content">
-                <p class="note-text">${note.content}</p>
-                <div class="note-meta">
-                    <p>From: ${note.from}</p>
-                    <p class="note-countdown">Expires in: ${note.expiresIn}</p>
-                </div>
-            </div>
-        `
-
+      <div class="note-content">
+        <p class="note-text">${note.content}</p>
+        <div class="note-meta">
+          <p>From: ${note.from}</p>
+          <p class="note-countdown">Expires in: ${note.expiresIn}</p>
+        </div>
+      </div>
+    `
     notesGrid.appendChild(noteCard)
   })
 }
@@ -333,6 +327,14 @@ function openInboxLetter(letter) {
 
 function closeInboxLetter() {
   document.getElementById("inboxLetterModal").style.display = "none"
+}
+
+// Make loadSampleLetter global for use in HTML
+window.loadSampleLetter = function(id) {
+  const letter = window.mockLetters.find(l => l.id === id)
+  if (letter) {
+    displayLetter(letter)
+  }
 }
 
 // Close modals when clicking outside
@@ -388,23 +390,35 @@ document.addEventListener("DOMContentLoaded", () => {
       this.style.transform = "translateY(0)"
     })
   })
+  // Enhance sample letter cards with animation
+  const sampleCards = document.querySelectorAll(".sample-card")
+  sampleCards.forEach((card, idx) => {
+    card.classList.add("fade-in-up")
+    card.style.animationDelay = (idx * 0.1) + "s"
+  })
 })
 document.addEventListener("DOMContentLoaded", function () {
-  const toggleButton = document.getElementById("theme-toggle");
+  const toggleButton = document.getElementById("theme-toggle")
 
   // Load saved theme from localStorage
   if (localStorage.getItem("theme") === "dark") {
-    document.body.classList.add("dark-theme");
+    document.body.classList.add("dark-theme")
   }
 
   toggleButton.addEventListener("click", function () {
-    document.body.classList.toggle("dark-theme");
+    document.body.classList.toggle("dark-theme")
 
     // Save preference
     if (document.body.classList.contains("dark-theme")) {
-      localStorage.setItem("theme", "dark");
+      localStorage.setItem("theme", "dark")
     } else {
-      localStorage.setItem("theme", "light");
+      localStorage.setItem("theme", "light")
     }
-  });
-});
+  })
+})
+
+// Where to see animations:
+// - Inbox: When you open inbox.html, the letters and notes cards animate in with a float-in effect.
+// - Sample Letters: On read-letter.html, the sample letter cards animate in with fade-in-up.
+// - Feature Cards: On index.html, feature cards animate on hover and click (scale/translate).
+// - Modals: Opening modals (like letter preview, profile, or note success) uses fade/slide animations.
